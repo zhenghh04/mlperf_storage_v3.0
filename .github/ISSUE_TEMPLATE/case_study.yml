@@ -1,0 +1,71 @@
+name: Benchmark Run Task
+description: Assign a MLPerf Storage benchmark run to the agent
+title: "run: <workload> — <system>/<filesystem>"
+labels: ["case-study", "in-progress"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in all required fields. The agent reads this issue and begins execution.
+  - type: dropdown
+    id: workload
+    attributes:
+      label: Workload
+      options:
+        - llama3-8b-checkpoint
+        - llama3-70b-checkpoint
+        - llama3-405b-checkpoint
+        - llama3-1t-checkpoint
+        - 3d-unet-training
+        - resnet50-training
+        - kvcache-inference
+        - vdb-inference
+    validations:
+      required: true
+  - type: dropdown
+    id: division
+    attributes:
+      label: Division
+      options:
+        - closed
+        - open
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Storage Interface
+      options:
+        - POSIX
+        - S3
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Target System
+      options:
+        - Polaris / Eagle (Lustre)
+        - Polaris / DAOS
+        - Aurora / Flare (Lustre)
+    validations:
+      required: true
+  - type: textarea
+    id: success_criteria
+    attributes:
+      label: Success Criteria
+      placeholder: |
+        - [ ] Run duration ≥ 30 min
+        - [ ] ≥3 stable consecutive checkpoints (< 5% variance)
+        - [ ] Save and load throughput reported separately
+        - [ ] Results validated against reference implementation
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Known Issues
+      placeholder: "e.g. DAOS unavailable until Jun 15, use Eagle Lustre first"
+    validations:
+      required: false

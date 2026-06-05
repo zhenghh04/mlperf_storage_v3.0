@@ -1,0 +1,122 @@
+agent_id: mlperf-storage-agent
+catalogs:
+  databases: []
+  software: []
+  systems:
+  - polaris
+  - aurora
+coordination:
+  anti_correlation: false
+  cost_budget:
+    max_node_hours: 200
+    max_tokens: 10000000
+  motif: planner-executor
+knowledge:
+  domains:
+  - mlperf-storage
+  - hpc-io
+  - storage-benchmark
+  k_atom_filter:
+    domain: mlperf-storage
+    reliability:
+    - confirmed
+    - inferred
+    systems:
+    - polaris
+    - aurora
+  literature_base: knowledgebase/papers/
+memory:
+  max_flat_entries: 50
+  policy: clin_triple
+  scope: campaign
+mlperf_storage:
+  backend: dlio
+  filesystems:
+    aurora:
+    - flare
+    polaris:
+    - eagle
+    - daos
+  goal: official-submission
+  submission_rules:
+    closed_division_node_counts:
+      llama3-1t:
+        nodes: 128
+        procs: 1024
+      llama3-405b:
+        nodes: 64
+        procs: 512
+      llama3-70b:
+        nodes: 8
+        procs: 64
+      llama3-8b:
+        nodes: 1
+        procs: 8
+    min_run_duration_min: 30
+    open_division_node_counts:
+      llama3-1t:
+        nodes: 256
+        procs: 2048
+      llama3-405b:
+        nodes: 256
+        procs: 2048
+      llama3-70b:
+        nodes: 256
+        procs: 2048
+      llama3-8b:
+        nodes: 64
+        procs: 512
+    report_save_and_load_separately: true
+    require_reference_validation: true
+    results_dir: results/mlperf-storage/v3.0/
+  version: v3.0
+  workloads:
+  - 3d-unet
+  - resnet50
+  - dlrm
+  - kvcache
+  - vdb
+  - checkpoint-llama3-8b
+  - checkpoint-llama3-70b
+  - checkpoint-llama3-405b
+  - checkpoint-llama3-1t
+model:
+  backbone: claude-sonnet-4-6
+  context_window: 200000
+  tool_use: true
+name: MLperf Storage Benchmark Agent
+registration:
+  clearml_project: AmSC/Infra/MLperf
+  sab_evaluation: true
+  tags:
+  - sys:polaris
+  - sys:aurora
+  - app:mlperf-storage
+  - phase:production
+  trace_collection: true
+schema_version: '0.1'
+skills:
+  induction_eligible: true
+  optional:
+  - scidata-agent
+  - compute-router
+  - literature-search
+  required:
+  - submit-job
+  - build-software
+  - reflect
+tools:
+  cost_aware: true
+  mcp_servers:
+  - alcf-iri
+  - clearml-amsc
+  - mlflow-amsc
+  - globus-compute
+trustworthy:
+  declared_insufficient: strict
+  intent_schema: required
+  provenance: required
+workflows:
+  fallback: []
+  primary: benchmark-sweep
+  template_evolution: true

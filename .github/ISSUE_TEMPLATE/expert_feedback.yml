@@ -1,0 +1,71 @@
+name: Expert Feedback
+description: Provide feedback on an agent benchmark result
+title: "feedback: <workload> — Iteration N"
+labels: ["expert-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Post this as a **comment on the open run issue**, not as a new issue.
+        The agent will read your feedback and revise its approach.
+  - type: input
+    id: workload
+    attributes:
+      label: Workload
+      placeholder: llama3-8b-checkpoint
+    validations:
+      required: true
+  - type: input
+    id: iteration
+    attributes:
+      label: Iteration Number
+      placeholder: "1"
+    validations:
+      required: true
+  - type: dropdown
+    id: overall
+    attributes:
+      label: Overall Status
+      options:
+        - "✅ Accepted — results valid for submission"
+        - "⚠️ Needs revision — see What to Fix"
+        - "❌ Blocked — agent needs human help"
+    validations:
+      required: true
+  - type: textarea
+    id: throughput
+    attributes:
+      label: Reported Throughput
+      placeholder: |
+        Save: X GB/s
+        Load: Y GB/s
+        Samples/s: Z
+    validations:
+      required: false
+  - type: textarea
+    id: what_to_fix
+    attributes:
+      label: What to Fix
+      description: Specific, actionable changes — name the exact fix and expected outcome
+      placeholder: |
+        1. Run failed duration check (only 18 min) — re-run with longer dataset
+        2. Save and load throughput not reported separately — fix result parser
+    validations:
+      required: false
+  - type: textarea
+    id: what_was_good
+    attributes:
+      label: What Was Good
+      description: Observations the agent should preserve in future runs
+    validations:
+      required: false
+  - type: textarea
+    id: k_atoms
+    attributes:
+      label: Knowledge to Extract
+      description: Validated facts worth recording as K-atoms for future campaigns
+      placeholder: |
+        - Eagle Lustre stripe -c 64 -S 16m gives best write throughput for 70B checkpoint (validated 2026-06-XX)
+        - DAOS outperforms Lustre ~3x for 8B checkpoint at 1 node (confirmed)
+    validations:
+      required: false
